@@ -102,3 +102,5 @@ samples = np.random.choice(next_token_dist, n_samples, p=next_token_dist)
     # the way would be to get a random float in [0,1], and compare to the ongoing sum in next_token_dist
     # I'm sure there's a better way than mine, and the one I took from StackOverflow, in the standard ones
 # assume that provides the index
+
+# Test edit to see that updating in VSCode updates on public Github
