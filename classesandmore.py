@@ -87,11 +87,39 @@ def softmax(arr,temperature):
     return newish * (1 / denom)
 
 temperature = 1
-n_vocab = 500
+n_vocab = 128
 d_embed = 100
 embedding_matrix = np.random.randn(d_embed,n_vocab) * 0.02
     # this starts off random, but then gets trained
-activation_matrix = []
+
+
+# I need to take string in, convert to list of tokens, get positions of tokens in embedding matrix, hence convert string to matrix
+# then we do an inference pass to get the predicted next token
+# yeah, I can have a physical copy of the vocabulary in here as all of the individual symbols (bytes?) and then remaining 500-x reserved for common English words
+    # no, at this point I'll do just ASCII, which is embedded here in this version of Python, right?
+    # ord and chr
+
+# sorry, let me think...what should the characters be? Do I have to include unicode emojis? Fuck that.
+# uhh, or is there a better size to go with?
+
+def string_to_tokens(string):
+    # return a list
+        # actually...this can just be the individual characters
+        # so, a list of characters
+    return list(string)
+def token_to_index(string):
+    # this would be different if we moved from just individual characters to tokens
+    # there's also the trouble of now, how big do we have to make the dictionary?
+    return ord(string)
+def string_to_matrix(string):
+    list_of_tokens = string_to_tokens(string)
+    list_of_token_indices = [token_to_index(token) for token in list_of_tokens]
+    M = matrix(embedding_matrix[i] for i in list_of_token_indices)
+    return M
+# not sure that these functions are correct
+
+string_S='abc'
+activation_matrix = string_to_matrix(string_S)
 # this will be what passes through, so starts off by taking vectors from embedding_matrix
 unembedding_matrix = np.random.randn(n_vocab,d_embed) * 0.02
 pre_dist = unembedding_matrix @ activation_matrix
@@ -103,23 +131,3 @@ samples = np.random.choice(next_token_dist, n_samples, p=next_token_dist)
     # the way would be to get a random float in [0,1], and compare to the ongoing sum in next_token_dist
     # I'm sure there's a better way than mine, and the one I took from StackOverflow, in the standard ones
 # assume that provides the index
-
-# I need to take string in, convert to list of tokens, get positions of tokens in embedding matrix, hence convert string to matrix
-# then we do an inference pass to get the predicted next token
-# yeah, I can have a physical copy of the vocabulary in here as all of the individual symbols (bytes?) and then remaining 500-x reserved for common English words
-
-# sorry, let me think...what should the characters be? Do I have to include unicode emojis? Fuck that.
-# uhh, or is there a better size to go with?
-
-def string_to_tokens(string):
-    # return a list
-    return 0
-def token_to_index(string):
-    # needs the dictionary of tokens
-    return 0
-def string_to_matrix(string):
-    list_of_tokens = string_to_tokens(string)
-    list_of_token_indices = [token_to_index(token) for token in list_of_tokens]
-    M = matrix(embedding_matrix[i] for i in list_of_token_indices)
-    return M
-# not sure that these functions are correct
